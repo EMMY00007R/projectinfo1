@@ -1,14 +1,8 @@
-# ==============================
-# Vigenère Cipher Implementation
-# ==============================
-
-# ---------- CONSTANTS ----------
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ASCII_START = 32
 ASCII_END = 126
 
 
-# ---------- BASIC MODE ----------
 def vigenere_encrypt_basic(plaintext, key):
     ciphertext = ""
     key = key.upper()
@@ -49,7 +43,6 @@ def vigenere_decrypt_basic(ciphertext, key):
     return plaintext
 
 
-# ---------- ADVANCED ASCII MODE ----------
 def vigenere_encrypt_ascii(text, key):
     result = ""
     key_index = 0
@@ -86,7 +79,6 @@ def vigenere_decrypt_ascii(text, key):
     return result
 
 
-# ---------- USER INTERFACE ----------
 def main():
     print("Vigenère Encryption System")
     print("1. Basic mode (A–Z only)")
