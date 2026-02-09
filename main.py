@@ -81,10 +81,17 @@ def vigenere_decrypt_ascii(text, key):
 
 def main():
     print("Vigenère Encryption System")
+    print("1. Encrypt")
+    print("2. Decrypt")
+
+    action = input("Choose option (1 or 2): ").strip()
+
+    print("\nChoose mode:")
     print("1. Basic mode (A–Z only)")
-    print("2. Advanced ASCII mode (32–126)")
+    print("2. Advanced ASCII mode")
 
     mode = input("Choose mode (1 or 2): ").strip()
+
     text = input("Enter text: ")
     key = input("Enter key: ")
 
@@ -92,22 +99,35 @@ def main():
         print("Error: Key cannot be empty.")
         return
 
-    if mode == "1":
-        encrypted = vigenere_encrypt_basic(text, key)
-        decrypted = vigenere_decrypt_basic(encrypted, key)
-    elif mode == "2":
-        encrypted = vigenere_encrypt_ascii(text, key)
-        decrypted = vigenere_decrypt_ascii(encrypted, key)
-    else:
-        print("Invalid mode selected.")
-        return
+    # ---------- ENCRYPT ----------
+    if action == "1":
+        if mode == "1":
+            result = vigenere_encrypt_basic(text, key)
+        elif mode == "2":
+            result = vigenere_encrypt_ascii(text, key)
+        else:
+            print("Invalid mode.")
+            return
 
-    print("\nEncrypted text:")
-    print(encrypted)
-    print("\nDecrypted text:")
-    print(decrypted)
+        print("\nEncrypted text:")
+        print(result)
+
+    # ---------- DECRYPT ----------
+    elif action == "2":
+        if mode == "1":
+            result = vigenere_decrypt_basic(text, key)
+        elif mode == "2":
+            result = vigenere_decrypt_ascii(text, key)
+        else:
+            print("Invalid mode.")
+            return
+
+        print("\nDecrypted text:")
+        print(result)
+
+    else:
+        print("Invalid option.")
 
 
 if __name__ == "__main__":
     main()
-
